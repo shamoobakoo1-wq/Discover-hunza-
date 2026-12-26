@@ -15,3 +15,37 @@ const hunzaFallback="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hu
 const duskFallback="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Hunza_Valley_dusk.jpg/1280px-Hunza_Valley_dusk.jpg";
 document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='true';img.src=hunzaFallback;}));
 ['.hero-image','.strip-photo','.food-photo','.gem-image','.wild-photo','.season-image','.plan-image'].forEach(selector=>document.querySelectorAll(selector).forEach(el=>{const m=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/);if(!m)return;const probe=new Image();probe.onerror=()=>{if(el.dataset.backgroundFallbackApplied)return;el.dataset.backgroundFallbackApplied='true';el.style.backgroundImage='url("'+(selector==='.plan-image'?duskFallback:hunzaFallback)+'")';};probe.src=m[1];}));
+
+
+/* Lightweight scroll depth and pointer tilt; no 3D library required. */
+(()=>{
+ const hero=document.querySelector('.hero');
+ const heroImage=document.querySelector('.hero-image');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(hero&&heroImage&&!reduce){
+  let ticking=false;
+  const update=()=>{
+   const rect=hero.getBoundingClientRect();
+   const progress=Math.max(-1,Math.min(1,-rect.top/Math.max(1,rect.height)));
+   heroImage.style.transform='translate3d(0,'+(progress*34).toFixed(1)+'px,0) scale(1.08)';
+   ticking=false;
+  };
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}},{passive:true});
+  update();
+ }
+ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  document.querySelectorAll('.place-card,.hotel-card,.food-card,.wild-card').forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+    const r=card.getBoundingClientRect();
+    const x=(event.clientX-r.left)/r.width;
+    const y=(event.clientY-r.top)/r.height;
+    card.style.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-y',((x-.5)*5).toFixed(2)+'deg');
+   });
+   card.addEventListener('pointerleave',()=>{
+    card.style.setProperty('--tilt-x','0deg');
+    card.style.setProperty('--tilt-y','0deg');
+   });
+  });
+ }
+})();
