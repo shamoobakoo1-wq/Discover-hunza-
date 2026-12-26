@@ -10,12 +10,35 @@ autumn:{number:'03 / 04',title:'A valley dressed in gold.',description:'Poplar a
 winter:{number:'04 / 04',title:'Quiet beneath the snow.',description:'Winter brings freezing temperatures, snow and a slower pace. Some hotels and services may close, and travel can be disrupted by weather.',good:'Snow scenery, quiet villages, winter mood',pack:'Insulated layers · Boots · Weather flexibility',label:'A QUIETER HUNZA',image:'winter-image'}};
 const tabs=[...document.querySelectorAll('.season-tab')];
 tabs.forEach(tab=>tab.addEventListener('click',()=>{const s=seasons[tab.dataset.season];if(!s)return;tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});const set=(id,value)=>{const el=document.querySelector(id);if(el)el.textContent=value;};set('#season-number',s.number);set('#season-title',s.title);set('#season-description',s.description);set('#season-good',s.good);set('#season-pack',s.pack);set('#season-image-label',s.label);const image=document.querySelector('#season-image');if(image)image.className='season-image '+s.image;}));
-// Test CSS background images too: these do not emit the normal img error event.
-const hunzaFallback="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Hunza_Valley%2C_view_from_Eagle%27s_Nest.jpg/1280px-Hunza_Valley%2C_view_from_Eagle%27s_Nest.jpg";
-const duskFallback="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Hunza_Valley_dusk.jpg/1280px-Hunza_Valley_dusk.jpg";
-document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{if(img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='true';img.src=hunzaFallback;}));
-['.hero-image','.strip-photo','.food-photo','.gem-image','.wild-photo','.season-image','.plan-image'].forEach(selector=>document.querySelectorAll(selector).forEach(el=>{const m=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/);if(!m)return;const probe=new Image();probe.onerror=()=>{if(el.dataset.backgroundFallbackApplied)return;el.dataset.backgroundFallbackApplied='true';el.style.backgroundImage='url("'+(selector==='.plan-image'?duskFallback:hunzaFallback)+'")';};probe.src=m[1];}));
-
+// Image failures must never reuse one generic Hunza photo across unrelated cards.
+// Use a labelled neutral placeholder for failed <img> files and a quiet gradient for
+// failed CSS backgrounds; this prevents misleading duplicate photos.
+document.querySelectorAll('img').forEach(img=>{
+  img.addEventListener('error',()=>{
+    if(img.dataset.failureHandled)return;
+    img.dataset.failureHandled='true';
+    const placeholder=document.createElement('div');
+    placeholder.className='image-placeholder';
+    placeholder.setAttribute('role','img');
+    placeholder.setAttribute('aria-label',img.alt||'Photograph unavailable');
+    placeholder.textContent=(img.alt||'Photograph unavailable')+' · photo unavailable';
+    img.replaceWith(placeholder);
+  });
+});
+['.hero-image','.strip-photo','.food-photo','.gem-image','.wild-photo','.season-image','.plan-image'].forEach(selector=>{
+  document.querySelectorAll(selector).forEach(el=>{
+    const match=getComputedStyle(el).backgroundImage.match(/url\\(["']?(.*?)["']?\\)/);
+    if(!match)return;
+    const probe=new Image();
+    probe.onerror=()=>{
+      if(el.dataset.backgroundFailureHandled)return;
+      el.dataset.backgroundFailureHandled='true';
+      el.style.backgroundImage='linear-gradient(135deg,#263d35,#53685a 55%,#9b865c)';
+      el.classList.add('background-image-unavailable');
+    };
+    probe.src=match[1];
+  });
+});
 
 /* Lightweight scroll depth and pointer tilt; no 3D library required. */
 (()=>{
