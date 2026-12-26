@@ -27,7 +27,7 @@ document.querySelectorAll('img').forEach(img=>{
 });
 ['.hero-image','.strip-photo','.food-photo','.gem-image','.wild-photo','.season-image','.plan-image'].forEach(selector=>{
   document.querySelectorAll(selector).forEach(el=>{
-    const match=getComputedStyle(el).backgroundImage.match(/url\\(["']?(.*?)["']?\\)/);
+    const match=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)['"]?\)/);
     if(!match)return;
     const probe=new Image();
     probe.onerror=()=>{
