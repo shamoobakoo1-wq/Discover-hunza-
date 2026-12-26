@@ -62,3 +62,36 @@
 .hotel-card img{object-fit:cover}
 @media(max-width:650px){.place-card img,.place-wide img{height:230px;min-height:230px}}
 .image-credits{max-width:1200px;margin:28px auto 0;padding-top:20px;border-top:1px solid #ffffff24;color:#aab5ad;font-size:9px;line-height:1.9}.image-credits strong{color:#d9c29b}.image-credits a{color:#e6d5b8;text-decoration:underline;text-underline-offset:3px}
+/* Expanded editorial details for the destination, food, gem and wildlife guide */
+.place-copy{padding:24px 26px 28px!important}
+.place-copy p{max-width:58ch;line-height:1.85!important}
+.place-copy .place-history{margin-top:14px}
+.place-copy .place-history strong,.place-copy p strong{display:block;color:#b99a6b;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px}
+.source-link,.wild-source{display:inline-block;margin-top:12px;font-size:9px;letter-spacing:.5px;color:#c9a878;border-bottom:1px solid #c9a87855;padding-bottom:4px}
+.food-photo{background-size:cover;background-position:center 48%;min-height:245px}
+.food-feature .food-photo{min-height:500px}
+.chapshuro{background-image:url("https://upload.wikimedia.org/wikipedia/commons/4/4b/Chapchor_Dish.jpg")}
+.dowdo{background-image:url("https://upload.wikimedia.org/wikipedia/commons/5/56/Noodle_soup_%283402797726%29.jpg")}
+.diram{background-image:url("https://upload.wikimedia.org/wikipedia/commons/d/d7/Hunza_bread.jpg")}
+.apricot{background-image:url("https://upload.wikimedia.org/wikipedia/commons/0/06/Dry_fruits_of_hunza_ganish.JPG")}
+.brumhanik{background-image:url("https://upload.wikimedia.org/wikipedia/commons/e/e6/Brumhanik.JPG")}
+.food-ingredients{margin-top:10px!important;color:#d9d4c8!important}
+.food-ingredients strong{color:#e2c18d}
+.food-origin{font-size:9px!important;color:#8f9d93!important;font-style:italic;margin-top:8px!important}
+.food-sources{margin-top:26px;padding-top:18px;border-top:1px solid #ffffff28;font-size:10px;line-height:1.8;color:#aab5ad}
+.food-sources a,.gem-kado a,.wildlife-credit a{color:#d8b77f;text-decoration:underline;text-underline-offset:3px}
+.gem-kado{margin-top:55px;padding:28px 32px;background:#e3ded3}
+.gem-kado h3{font:500 27px var(--serif);margin:0 0 12px;color:#243a32}
+.gem-kado p{font-size:11px;line-height:1.9;color:#5f6d64;max-width:100ch}
+.gem-kado p:last-child{margin-bottom:0}
+.wild-fact{margin-top:10px!important;color:#c2c9c1!important}
+.wild-fact strong{color:#e0c18e}
+.wild-source{margin-top:12px}
+.wildlife-credit{margin-top:28px;font-size:9px;color:#9ca99f;line-height:1.8}
+@media(max-width:650px){
+ .place-copy{padding:19px 18px 23px!important}
+ .food-photo{min-height:190px}
+ .food-feature .food-photo{min-height:320px}
+ .gem-kado{padding:22px 20px;margin-top:36px}
+ .gem-kado h3{font-size:23px}
+}
